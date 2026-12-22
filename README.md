@@ -111,6 +111,14 @@ When accessing Bistrack data, the RPi serves as both the server and client.
   - Instead of tablular data, consider widgets from Charts.js or similar
   - A "url" attribute could be added to the META refresh to point to a new page (and the new page back or to a new page) in a daisy chain. Such a configuration would cycle through multiple views (see charts.html)
 
+#### Rail car map (railcars.html)
+
+railcars.html shows the CarLog query (`data/carlog.json`) on a Google Map: one marker per "Current Loc." city, a red badge with the count when a city holds more than one car, zoomed to fit every car, and a list of cars by location beside the map. Blank or "Unknown, UN" locations are listed under "Location unknown".
+
+- It needs a Google Maps browser key in config.json (`google_maps.apiKey`, optional `google_maps.mapId`) or the env (`GOOGLE_MAPS__APIKEY`). The page reads it from `/maps-config`. Restrict the key in Google Cloud to the btpi host's HTTP referrer and to the Maps JavaScript and Geocoding APIs.
+- Each city is geocoded once per browser and kept in localStorage (`btpi.railcars.geocode.v1`), so refreshes cost no lookups. A failed lookup is retried after a week.
+- The refresh is a timer, not a META tag: by default the page reloads itself every five minutes (a browser tab, or a BisTrack Dynamic Dashboard framing `https://<btpi host>/railcars.html?chain=0`). With `?chain=1` it goes on to /index.html instead, so a kiosk loop can end on it: point charts.html's refresh at `/railcars.html?chain=1`. The repo leaves the loop off; a deployment sets it (IronHide does this at container start).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## WMS Access (Proxy Routes)

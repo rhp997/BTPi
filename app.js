@@ -94,7 +94,7 @@ nconf
     // ENV variables that are UPPERCASE are converted to lowercase here
     lowerCase: true,
     parseValues: true,
-    match: /^BTPI|^DATABASE|^WMS_PROXY|^ADMIN/i,
+    match: /^BTPI|^DATABASE|^WMS_PROXY|^ADMIN|^GOOGLE_MAPS/i,
   })
   .file("config", { file: path.join(__dirname, "config", "config.json") })
   .file("queries", { file: path.join(__dirname, "config", "queries.json") })
@@ -483,6 +483,18 @@ async function runQueries(
   ======================================================================*/
 app.post("/", (req, res) => {
   res.status(200).send("POST route not implemented");
+});
+
+/* ======================================================================
+  Route for the browser-side Google Maps settings (railcars.html).
+  config.json: "google_maps": { "apiKey": "...", "mapId": "..." }, or env GOOGLE_MAPS__APIKEY / GOOGLE_MAPS__MAPID.
+  The key is a browser key (it ends up in the page anyway); restrict it in Google Cloud to the
+  btpi.dodsonlumber.net referrer and to the Maps JavaScript and Geocoding APIs.
+  ======================================================================*/
+app.get("/maps-config", (req, res) => {
+  const gm = nconf.get("google_maps") || {};
+  res.set("Cache-Control", "no-store");
+  res.json({ apiKey: gm.apiKey || gm.apikey || "", mapId: gm.mapId || gm.mapid || "" });
 });
 
 /* ======================================================================

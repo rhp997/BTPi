@@ -32,6 +32,12 @@
         "_comment_xmlep": "Host ip and port for the WMS QlikView (XML) endpoints",
         "host_xmlep": "http://192.168.1.2:5678"
     },
+    "google_maps": {
+        "_comment_info": "Browser key for railcars.html: restrict it to the btpi host's HTTP referrer and to the Maps JavaScript + Geocoding APIs",
+        "apiKey": "",
+        "_comment_mapId": "Optional Map ID (Google Cloud > Map Management). Blank uses DEMO_MAP_ID",
+        "mapId": ""
+    },
     "admin": {
         "_comment_enabled": "When true, the /admin UI and API are available. Sign-in is the directory gate.",
         "enabled": true

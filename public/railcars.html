@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Refresh is a timer in scripts/railcars.js, not a meta tag: the page reloads itself every 300s, or with
+       ?chain=1 goes on to /index.html (a deployment's kiosk loop, e.g. charts.html -> /railcars.html?chain=1). -->
+  <title>Rail Cars</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#025064">
+  <style>
+    :root { --brand: #025064; --badge: #c62828; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink);
+           display: flex; flex-direction: column; }
+    header { background: var(--brand); color: #fff; padding: 8px 16px; display: flex; align-items: baseline; gap: 16px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    #rcSummary { font-size: 1.05rem; }
+    #rcRefreshed { margin-left: auto; font-size: .85rem; opacity: .85; }
+    main { flex: 1; display: flex; min-height: 0; }
+    #rcMap { flex: 1; min-width: 0; }
+    #rcList { width: 24rem; max-width: 35%; overflow-y: auto; border-left: 1px solid var(--line); padding: 8px 14px; }
+    .rc-group h2 { font-size: 1rem; margin: 10px 0 4px; display: flex; justify-content: space-between; gap: 8px; }
+    .rc-count { color: var(--muted); font-weight: normal; white-space: nowrap; }
+    .rc-group ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+    .rc-group li { margin: 2px 0; }
+    .rc-missing h2 { color: var(--muted); font-style: italic; }
+    #rcError { margin: 0; padding: 8px 16px; background: #fdecea; color: #8a1c1c; }
+    /* Markers: a teal pin, a red count badge when a city holds more than one car, and the city name. */
+    /* Only the pin is in flow, and the marker is anchored bottom-centre, so translateY(50%) centres the pin on the city. */
+    .rc-marker { position: relative; transform: translateY(50%); }
+    .rc-pin { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--brand);
+              border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+    .rc-badge { position: absolute; top: -14px; right: -18px; min-width: 24px; height: 24px; padding: 0 6px;
+                border-radius: 12px; background: var(--badge); color: #fff; border: 2px solid #fff;
+                font: bold 13px/20px system-ui, Arial, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    .rc-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font: 600 13px system-ui, Arial, sans-serif; color: var(--ink); white-space: nowrap;
+                text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rail Cars</h1>
+    <span id="rcSummary">Loading…</span>
+    <span id="rcRefreshed"></span>
+  </header>
+  <p id="rcError" role="alert" hidden></p>
+  <main>
+    <div id="rcMap" aria-label="Map of rail car locations"></div>
+    <aside id="rcList" aria-label="Rail cars by location"></aside>
+  </main>
+  <script src="scripts/railcars.js"></script>
+</body>
+</html>
